@@ -1,44 +1,56 @@
 package com.arakviel.librarysystem.domain.impl;
 
-import java.util.Objects;
+import com.arakviel.librarysystem.domain.BaseEntity;
+import com.arakviel.librarysystem.domain.exception.EntityValidationException;
+import com.arakviel.librarysystem.domain.util.ValidationError;
 import java.util.UUID;
 
-public class AudiobookGenre {
+public class AudiobookGenre extends BaseEntity {
 
-    private final UUID audiobookId;
-    private final UUID genreId;
+    public static final String FIELD_AUDIOBOOK_ID = "audiobookId";
+    public static final String FIELD_GENRE_ID = "genreId";
+
+    private UUID audiobookId;
+    private UUID genreId;
+
+    public AudiobookGenre() {
+        super();
+    }
 
     public AudiobookGenre(UUID audiobookId, UUID genreId) {
-        if (audiobookId == null) {
-            throw new IllegalArgumentException("Audiobook ID cannot be null");
+        this();
+        setAudiobookId(audiobookId);
+        setGenreId(genreId);
+
+        if (!isValid()) {
+            throw new EntityValidationException(getErrors());
         }
-        if (genreId == null) {
-            throw new IllegalArgumentException("Genre ID cannot be null");
-        }
-        this.audiobookId = audiobookId;
-        this.genreId = genreId;
     }
 
     public UUID getAudiobookId() {
         return audiobookId;
     }
 
+    public void setAudiobookId(UUID audiobookId) {
+        clearError(FIELD_AUDIOBOOK_ID);
+        if (audiobookId == null) {
+            addError(FIELD_AUDIOBOOK_ID, ValidationError.AUDIOBOOK_ID_REQUIRED.getMessage());
+        }
+        this.audiobookId = audiobookId;
+        updateTimestamp();
+    }
+
     public UUID getGenreId() {
         return genreId;
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        AudiobookGenre that = (AudiobookGenre) o;
-        return Objects.equals(audiobookId, that.audiobookId) &&
-                Objects.equals(genreId, that.genreId);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(audiobookId, genreId);
+    public void setGenreId(UUID genreId) {
+        clearError(FIELD_GENRE_ID);
+        if (genreId == null) {
+            addError(FIELD_GENRE_ID, ValidationError.GENRE_ID_REQUIRED.getMessage());
+        }
+        this.genreId = genreId;
+        updateTimestamp();
     }
 
     @Override

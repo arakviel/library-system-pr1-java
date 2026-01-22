@@ -32,6 +32,10 @@ public enum ValidationError {
     AUDIOBOOK_SHELF_AUDIOBOOK_ID_REQUIRED("ID аудіокниги є обов'язковим."),
     AUDIOBOOK_SHELF_SHELF_ID_REQUIRED("ID полиці є обов'язковим."),
 
+    // AudiobookGenre
+    AUDIOBOOK_ID_REQUIRED("ID аудіокниги є обов'язковим."),
+    GENRE_ID_REQUIRED("ID жанру є обов'язковим."),
+
     // Common
     USER_ID_REQUIRED("ID користувача є обов'язковим."),
     DESCRIPTION_LENGTH("Опис занадто довгий (максимум 4096 символів)."),
